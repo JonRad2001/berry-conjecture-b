@@ -6,7 +6,11 @@
 
 Choose between two Bernoulli arms with independent priors $A=\operatorname{Beta}(a,b)$ and $B=\operatorname{Beta}(c,d)$. Each pull gives a reward of zero or one and updates the prior of the chosen arm. Write $G_n$ for the gain in expected total reward from choosing $A$ first instead of $B$ first, optimizing every later choice. There are **$n+1$ pulls in total**.
 
-## Result
+## Additional paper proofs
+
+A separate [collection of mathematical proofs and exact tests](analysis/README.md) treats the case of at most four expected failures with a shift for the mass difference, a linear sufficient lower bound on the larger concentration for means away from the endpoints, and the leading coefficient of the value difference. These results have been checked on paper and in finite examples. They are outside the Lean audit below.
+
+## Lean results
 
 Let $s=a+b$, $t=c+d$, $x=a/s$ and $y=c/t$. All four shapes are arbitrary positive reals. If $s\le t$, $x\ge y$ and
 
@@ -78,6 +82,6 @@ The audit replays the modules with `leanchecker` and checks the axioms of 48 dec
 
 ## Authorship
 
-Jonathan Radeck ([@JonRad2001](https://github.com/JonRad2001)) selected the project, directed the work and authorized publication. OpenAI Codex developed the mathematical arguments, Lean formalization and tests. Additional AI work included Claude’s review of the earlier argument and independent Codex checks. See [the credits](SOURCES.md) for the existing results and source files used. This is a machine-checked research contribution with AI assistance. No journal peer review or prize is claimed.
+Jonathan Radeck ([@JonRad2001](https://github.com/JonRad2001)) selected the project, directed the work and authorized publication. OpenAI Codex developed the mathematical arguments, Lean formalization and tests. Additional AI work included Claude’s review of the earlier argument and independent Codex checks. See [the credits](SOURCES.md) for the existing results and source files used. The Lean files are machine-checked contributions with AI assistance. The additional papers have a separate verification scope. No journal peer review or prize is claimed.
 
 [Apache License 2.0](LICENSE).

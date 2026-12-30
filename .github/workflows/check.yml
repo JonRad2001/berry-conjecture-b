@@ -25,6 +25,11 @@ jobs:
         run: python3 -B tests/fractional.py
       - name: Independent rational certificate
         run: python3 -B tests/certificate.py
+      - name: Finite checks for the analytical papers
+        run: |
+          for file in analysis/*.py; do
+            python3 -B "$file" || exit 1
+          done
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 80
