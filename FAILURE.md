@@ -18,6 +18,8 @@ There is no ordering of $s,t$ or $x,y$ in (1). For example $U=(5/2,1/3)$ and $V=
 
 The model, exchange formula and coordinate ordering are as in [the main proof](PROOF.md). [Liuning Peng](https://github.com/Magicalliuning/math-research-supplements/blob/f344291a51ae1d0513a7f5e04bc4ae5740848955/increments/berry/failure.md) introduced the comparison with a known failure in this line of work and proved estimates under horizon-dependent bounds. The feature here is closure under the two possible unit changes of the success difference. This excludes the gap $0<a-c<1$ throughout the induction.
 
+[Peng’s integral-offset theorem](https://github.com/Magicalliuning/math-research-supplements/tree/68c22c7b932dbc2bfd2d04ed7d3ccd76bc7cef1b/increments/berry/offset) was public before the integer result in this repository. It gives the non-strict signed comparison at every horizon for $s\le t$ and $c-a$ a nonnegative integer, with either ordering of $b,d$. The strict theorem here treats $b\le d$ and integer $c-a$ of either sign, with the two masses in either order. Neither full set of hypotheses contains the other. The [real-shape comparison](CONTACT.md) is a conditional induction lemma with a different factor.
+
 ## 2. A strict comparison
 
 Put

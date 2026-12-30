@@ -17,6 +17,10 @@ jobs:
         run: python3 -B tests/examples.py
       - name: Known failure with an integer difference
         run: python3 -B tests/records.py
+      - name: Shifted boundary and isolated comparison
+        run: python3 -B tests/shifted.py
+      - name: Local signs outside the bound and prices at a tie
+        run: python3 -B tests/critical.py
       - name: Independent rational certificate
         run: python3 -B tests/certificate.py
   lean:

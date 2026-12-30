@@ -48,3 +48,6 @@ def body(text, identifier):
 if body(s,"H3") != body((root/"BerryB.lean").read_text(encoding="utf-8"),"Late"):
     raise ValueError("The propositions H3 and Late differ")
 print("Late matches the text of H3 in the pinned PR.")
+if body(s,"H2") != body((root/"BerryB/Payment.lean").read_text(encoding="utf-8"),"Payment"):
+    raise ValueError("The propositions H2 and Payment differ")
+print("Payment matches the text of H2 in the pinned PR.")

@@ -1,14 +1,20 @@
-# Two expected successes in Berry’s two-armed bandit
+# A shifted-horizon bound for Berry’s two-armed bandit
 
 [![Check the proofs](https://github.com/JonRad2001/berry-conjecture-b/actions/workflows/check.yml/badge.svg)](https://github.com/JonRad2001/berry-conjecture-b/actions/workflows/check.yml)
 
-**Partial solution to the [Weber / Open Math Agents beta-prior formulation](https://lefttosolve.com/p/finance-berry-two-armed-bandit).** A finite-horizon lower bound, an exact criterion for a tie, and a reduction to a single remaining comparison. These are proved in Lean. A second proof now treats an observed failure at every horizon when the success shapes differ by an integer and the first failure shape is no larger. The unrestricted comparison remains open here.
+**Partial solution to the [Weber / Open Math Agents beta-prior formulation](https://lefttosolve.com/p/finance-berry-two-armed-bandit).** A finite-horizon lower bound, a tie criterion, and a reduction to a comparison between two success updates. The extended proof works over arbitrary positive real shapes and uses no interval calculation. The unrestricted conjecture remains open here.
 
 Choose between two Bernoulli arms with independent priors $A=\operatorname{Beta}(a,b)$ and $B=\operatorname{Beta}(c,d)$. Each pull gives a reward of zero or one and updates the prior of the chosen arm. Write $G_n$ for the gain in expected total reward from choosing $A$ first instead of $B$ first, optimizing every later choice. There are **$n+1$ pulls in total**.
 
 ## Result
 
-Let $s=a+b$, $t=c+d$, $x=a/s$ and $y=c/t$. All four shapes are arbitrary positive reals. If $s\le t$, $x\ge y$ and $ny\le 2$, then
+Let $s=a+b$, $t=c+d$, $x=a/s$ and $y=c/t$. All four shapes are arbitrary positive reals. If $s\le t$, $x\ge y$ and
+
+$$
+n+s-t\le2\lfloor 1/y\rfloor+5,
+$$
+
+then
 
 $$
 G_n(A,B)\ \ge
@@ -19,7 +25,9 @@ $$
 
 The first factor is the probability of $n$ successes in a row on $A$. The second compares the two posterior means if each arm were separately given that record. A tie between the **two actions** occurs exactly when $x=y$ and either $n=0$ or $s=t$. Equality with the lower bound is a different question.
 
-For example, with $A=\operatorname{Beta}(1,4)$ and $B=\operatorname{Beta}(2,8)$, the result covers eleven pulls, including the boundary $ny=2$. With all eleven pulls available the gain is $18173/762300$ and the guaranteed minimum is $2/15015$. With two pulls and $A=\operatorname{Beta}(1,1)$, $B=\operatorname{Beta}(2,2)$, the gain and the bound are both $1/30$.
+The difference $t-s$ in prior masses adds directly to the permitted number of pulls. For example $s=2$, $t=5$ and $x=y=1/2$ give a guarantee through **13 pulls**. At 13 pulls the first-action gain is $3335383/38928384$ and its lower bound is $9/1547$. The [earlier proof](PROOF.md) covered $ny\le2$, which here means just five pulls. Other results also cover parts of this range. See the [overlap with earlier work](SOURCES.md#shifted-horizons-and-matched-records).
+
+For example, with $A=\operatorname{Beta}(1,4)$ and $B=\operatorname{Beta}(2,8)$, eleven pulls lie on the older boundary $ny=2$. With all eleven pulls available the gain is $18173/762300$ and the guaranteed minimum is $2/15015$. With two pulls and $A=\operatorname{Beta}(1,1)$, $B=\operatorname{Beta}(2,2)$, the gain and the bound are both $1/30$.
 
 ## A failure at any horizon
 
@@ -27,10 +35,17 @@ For $a-c\in\mathbb Z$ and $b\le d$, we have $G_{n+1}(A,B)>G_n(A^-,B)$ at every $
 
 ## What remains
 
-At equal means and strictly ordered masses it suffices to check a first possible reversal above $ny=2$. The exact comparison is `Late` in [BerryB.lean](BerryB.lean). It is Liuning Peng’s H3 from [PR 408779](https://github.com/lefttosolve2/open-math-agents/pull/408779). The result here proves the entire lower region directly and establishes that **H3 alone is equivalent to the full beta-prior conjecture**. It does not assume or prove H3. A different sufficient condition is the [success comparison (3)](FAILURE.md#4-a-single-success-comparison-would-suffice). That comparison also remains open.
+At equal means and strictly ordered masses it suffices to check a first possible reversal beyond the shifted bound. The [remaining comparison](CRITICAL.md) involves only two success updates. Its local conditions include a **strictly** negative gap at the first arm’s failure child. `full_iff_critical` proves that this test alone is equivalent to Berry B. It does not prove the test.
+
+The library also proves H2 in [Liuning Peng’s PR 408779](https://github.com/lefttosolve2/open-math-agents/pull/408779) as a [separate corollary](SHIFT.md#corollary-for-the-isolated-success-comparison). H3 is the earlier equivalent condition, called `Late` in [BerryB.lean](BerryB.lean). A different sufficient condition is the [success comparison (3)](FAILURE.md#4-a-single-success-comparison-would-suffice). That comparison also remains open.
 
 | Statement | File and theorem |
 | --- | --- |
+| Extended optimal first choice | [ShiftCoupling.lean](BerryB/ShiftCoupling.lean) · `BerryUniform.Shift.extended` |
+| Extended quantitative estimate and ties | [ShiftBonus.lean](BerryB/ShiftBonus.lean) · `BerryUniform.Shift.gap_lower`, `tie_iff` |
+| Corollary for Peng’s H2 | [Payment.lean](BerryB/Payment.lean) · `BerryUniform.Shift.payment` |
+| Failure with general real shapes under shorter cases | [Contact.lean](BerryB/Contact.lean) · `BerryUniform.Contact.descent` |
+| Equivalence with the narrower success test | [Critical.lean](BerryB/Critical.lean) · `BerryUniform.full_iff_critical` |
 | Optimal first choice for $ny\le2$ | [UniformTwo.lean](UniformTwo.lean) · `BerryUniform.uniform_two` |
 | Product lower bound | [Quantitative.lean](BerryB/Quantitative.lean) · `BerryUniform.gap_lower` |
 | Ties between actions | [Quantitative.lean](BerryB/Quantitative.lean) · `BerryUniform.tie_iff` |
@@ -38,7 +53,7 @@ At equal means and strictly ordered masses it suffices to check a first possible
 | Strict effect of a known failure | [Integral.lean](BerryB/Integral.lean) · `BerryUniform.Integral.descent` |
 | Reduction to a comparison after a success | [Success.lean](BerryB/Success.lean) · `BerryUniform.Integral.sufficient` |
 
-[Mathematical proof](PROOF.md) · [Verification details](KERNEL.md) · [Prior work and attribution](SOURCES.md)
+[Shifted bound](SHIFT.md) · [Failure lemma](CONTACT.md) · [Remaining test](CRITICAL.md) · [Two-success proof](PROOF.md) · [Verification details](KERNEL.md) · [Prior work and attribution](SOURCES.md)
 
 ## Reproduction
 
@@ -50,10 +65,12 @@ lake build
 python3 -B tests/audit.py
 python3 -B tests/examples.py
 python3 -B tests/records.py
+python3 -B tests/shifted.py
+python3 -B tests/critical.py
 python3 -B tests/certificate.py
 ```
 
-The audit replays the modules with `leanchecker` and checks the axioms of nineteen declarations. The three numerical tests use Python’s standard library. The separate optional command `python3 -B tests/sources.py` downloads three pinned public Lean texts to compare the definitions and the reduction. Details and limits are in [KERNEL.md](KERNEL.md).
+The audit replays the modules with `leanchecker` and checks the axioms of 43 declarations. The five numerical tests use Python’s standard library. The separate optional command `python3 -B tests/sources.py` downloads three pinned public Lean texts to compare the definitions and the reduction. Details and limits are in [KERNEL.md](KERNEL.md).
 
 ## Authorship
 

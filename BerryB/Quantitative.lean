@@ -194,39 +194,6 @@ lemma loss_all (sh : Short n) (hn : m < n) (ho : s A ≤ s R) (he : p A = p R)
 
 
 
-/-- Probability of the all-success record, including the empty record. -/
-def wins : ℕ → Arm → ℝ
-  | 0, _ => 1
-  | k+1, X => p X * wins k (W X)
-
-/-- Posterior mean on the same record. -/
-def top (k : ℕ) (X : Arm) : ℝ := (X.a + k) / (s X + k)
-
-lemma wins_pos (k : ℕ) (X : Arm) : 0 < wins k X := by
-  induction k generalizing X with
-  | zero => exact one_pos
-  | succ k ih => exact mul_pos (p_pos X) (ih (W X))
-
-lemma top_next (k : ℕ) (X : Arm) : top (k+1) X = top k (W X) := by
-  rw [top, top, sW, Nat.cast_succ]
-  change (X.a + ((k:ℝ)+1)) / _ = (X.a+1+k) / _
-  rw [show X.a + ((k:ℝ)+1) = X.a+1+k by ring, show s X + ((k:ℝ)+1) = s X+1+k by ring]
-
-def bonus (k : ℕ) (X Y : Arm) : ℝ := wins k X * (top k X - top k Y)
-
-lemma bonus_zero (X Y : Arm) : bonus 0 X Y = p X - p Y := by
-  simp [bonus, wins, top, p]
-
-lemma bonus_next (k : ℕ) (X Y : Arm) :
-    bonus (k+1) X Y = p X * bonus k (W X) (W Y) := by
-  rw [bonus, wins, top_next, top_next, bonus, mul_assoc]
-
-lemma weighted_step {r q x u y v z : ℝ} (h : r ≤ q) (hq : 0 ≤ q) (hq' : q ≤ 1)
-    (hx : x+z ≤ u) (hy : y ≤ v) (ho : y ≤ x) :
-    r*x + (1-r)*y + q*z ≤ q*u + (1-q)*v := by
-  linarith only [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr ho),
-    mul_le_mul_of_nonneg_left hx hq, mul_le_mul_of_nonneg_left hy (sub_nonneg.mpr hq')]
-
 /-- After only successes the actual arm has no extra failures.
 The reference arm, after a loss, cannot collect a positive competing term. -/
 lemma free_streak (h : Track R A C) (hr : Room (m+1) R C R) (hu : p R ≤ p U)
@@ -325,33 +292,6 @@ theorem quantitative (n : ℕ) (U R : Arm) (ho : s U ≤ s R)
       mul_le_mul_of_nonneg_right he (J_nonneg m (W R) R),
       mul_nonneg (q_nonneg U) (J_nonneg m (D U) R)]
 
-
-lemma top_diff (n : ℕ) (X Y : Arm) :
-    top n X - top n Y =
-      ((p X-p Y)*s X*(s Y+n) + n*(1-p Y)*(s Y-s X)) /
-        ((s X+n)*(s Y+n)) := by
-  have hx := s_pos X
-  have hy := s_pos Y
-  unfold top
-  rw [← ps X, ← ps Y]
-  field_simp
-  ring
-
-lemma bonus_strict (n : ℕ) (X Y : Arm) (ho : s X ≤ s Y) (he : p Y ≤ p X)
-    (h : p Y < p X ∨ (0 < n ∧ s X < s Y)) : 0 < bonus n X Y := by
-  have hx := s_pos X
-  have hy := s_pos Y
-  have hq := q_pos Y
-  have hm := sub_nonneg.mpr he
-  have hd := sub_nonneg.mpr ho
-  rw [bonus, top_diff]
-  apply mul_pos (wins_pos n X)
-  apply div_pos _ (by positivity)
-  rcases h with hp|⟨hn,hs⟩
-  · have := sub_pos.mpr hp
-    exact add_pos_of_pos_of_nonneg (by positivity) (by positivity)
-  · have := sub_pos.mpr hs
-    exact add_pos_of_nonneg_of_pos (by positivity) (by positivity)
 
 /-- Equality occurs precisely for one pull at equal means or identical priors. -/
 theorem tie_iff (n : ℕ) (X Y : Arm) (ho : s X ≤ s Y)

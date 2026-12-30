@@ -1,4 +1,4 @@
-import BerryB.Quantitative
+import BerryB.Base
 
 /-!
 A one-sided test for Berry B. It suffices to compare one expected positive

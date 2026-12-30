@@ -1,5 +1,9 @@
 import BerryB.Quantitative
 import BerryB.Success
+import BerryB.Contact
+import BerryB.ShiftBonus
+import BerryB.Payment
+import BerryB.Critical
 
 /-!
 # What remains of Berry's Conjecture B

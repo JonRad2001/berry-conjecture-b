@@ -2,13 +2,19 @@
 
 ## What the proof checker checks
 
-The library uses Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` from [the manifest](lake-manifest.json). The script [tests/audit.py](tests/audit.py) checks for unexpected source modules, rejects a list of unchecked constructs, runs `leanchecker` on the eight project modules, and checks `#print axioms` on nineteen declarations. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. A lexical scan alone would be insufficient. The axiom and kernel checks matter.
+The library uses Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` from [the manifest](lake-manifest.json). The script [tests/audit.py](tests/audit.py) checks for unexpected source modules, rejects a list of unchecked constructs, runs `leanchecker` on the 19 project modules, and checks `#print axioms` on 43 declarations. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. A lexical scan alone would be insufficient. The axiom and kernel checks matter.
 
-The standalone copy of the original open statement is a proposition. The only use of `ConjectureB` as a premise is in the necessity direction of the equivalence. The proofs of `uniform_two`, `gap_lower` and `tie_iff` are unconditional given their displayed hypotheses. The imported R3 proof of `finite_range` uses the original Bellman definitions. See [source comparison](SOURCES.md) for precise edits.
+The standalone copy of the original open statement is a proposition. `ConjectureB` is used as a premise in the necessity directions of the equivalences. The proofs of `uniform_two`, `gap_lower` and `tie_iff` are unconditional given their displayed hypotheses. The imported R3 proof of `finite_range` uses the original Bellman definitions. See [source comparison](SOURCES.md) for precise edits.
 
-The local verification on 30 December 2026 used one worker, the pinned dependencies and a separate build directory. All eight modules compiled and replayed successfully. All nineteen dependency checks passed. The [workflow](.github/workflows/check.yml) gives the separate Linux reproduction commands. Run `lake exe cache get` followed by `lake build` and `python3 -B tests/audit.py`. The optional switch `--lean-path` is for a prebuilt local library with `LEAN_PATH` and the Lean binaries already set. It skips only Lake’s environment wrapper.
+For a local verification use the pinned dependencies and a separate build directory. A single worker suffices. The script fails on unexpected dependencies or an incomplete theorem count. It prints the number of declarations checked after the kernel replay. The [workflow](.github/workflows/check.yml) gives the separate Linux reproduction commands. Run `lake exe cache get` followed by `lake build` and `python3 -B tests/audit.py`. The optional switch `--lean-path` is for a prebuilt local library with `LEAN_PATH` and the Lean binaries already set. It skips only Lake’s environment wrapper.
 
-## Relation to the mathematical proof
+## Shifted result and the smaller open question
+
+[SHIFT.md](SHIFT.md) follows the second derivation. Its import chain from [ShiftBonus.lean](BerryB/ShiftBonus.lean) reaches R3 via [Base.lean](BerryB/Base.lean). It does not import the large covering certificate, the original two-success argument or a conjectural result. The ordered sign is proved first. A second induction gives the quantitative estimate using a separate restart at strictly smaller indices.
+
+[CONTACT.md](CONTACT.md) gives a conditional comparison under all shorter instances through a stated index. The stronger local condition in [CRITICAL.md](CRITICAL.md) uses it only inside strong induction. The equivalence `full_iff_critical` leaves the displayed success inequality open. The proof of [Payment.lean](BerryB/Payment.lean) uses `Shift.reserve` and `Shift.shifted` to prove the exact H2 from the proposed reduction.
+
+## The earlier proof for two expected successes
 
 [PROOF.md](PROOF.md) gives the underlying argument with sharper variance bounds. The kernel proof uses the following relaxations, which make its numerical check a separate calculation. In Section 2's notation, $\rho$ is called j, $H$ is called m and $\alpha$ is called a inside BerryTwo.Data.
 
@@ -37,7 +43,9 @@ The local verification on 30 December 2026 used one worker, the pinned dependenc
 
 * [tests/examples.py](tests/examples.py) uses a common positive integer denominator for each state in the original Bellman recursion, and rational arithmetic in a second computation via the exchange formula. It checks 690 distinct input tuples, 100 on the boundary $ny=2$, including very close concentrations, ties and unequal means. The tests include $n=0$.
 * [tests/records.py](tests/records.py) checks 350 distinct inputs using both recursions. The 330 tests of the strict inequality include 30 ties at the failure child. The other 20 check a positive-part comparison under mass ordering with reversed failure shapes. This test covers the failure theorem and its consequences. It does not check the proposed sufficient condition after success.
+* [tests/shifted.py](tests/shifted.py) checks 400 further instances with $ny>2$, including 144 exactly at the shifted cutoff and 24 ties. It checks one counterexample to an unrestricted pointwise comparison.
+* [tests/critical.py](tests/critical.py) checks 48 pairs beyond the cutoff, including 38 meeting all conditions of the success comparison. It also checks the stronger payment theorem on 92 cases, including 34 ties at the failure child and 33 positive opposing contributions. These examples use the same two independent recursions as the first test.
 * [tests/certificate.py](tests/certificate.py) checks the scalar inequality for the manuscript using exact rational endpoints. The separate Lean proof checks its own covering tree.
 * [tests/sources.py](tests/sources.py) checks three pinned upstream texts over HTTPS. This step is optional and independent of Lean verification.
 
-The kernel verifies the statements in the eight Lean files. Historical credit, correspondence to a real-world model and the prose derivation require separate judgment.
+The kernel verifies the statements in the 19 Lean files. Historical credit, correspondence to a real-world model and the prose derivation require separate judgment.
