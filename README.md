@@ -8,7 +8,7 @@ Choose between two Bernoulli arms with independent priors $A=\operatorname{Beta}
 
 ## Additional paper proofs
 
-A separate [collection of mathematical proofs and exact tests](analysis/README.md) treats the case of at most four expected failures with a shift for the mass difference, a linear sufficient lower bound on the larger concentration for means away from the endpoints, and the leading coefficient of the value difference. These results have been checked on paper and in finite examples. They are outside the Lean audit below.
+A separate [collection of mathematical proofs and exact tests](analysis/README.md) treats the case of at most four expected failures with a shift for the mass difference, a linear lower bound on the larger concentration sufficient for first means bounded away from zero, the leading coefficient of the value difference, and the effect of an extra pull on the indifference threshold. These results have been checked on paper and in finite examples. They are outside the Lean audit below.
 
 ## Lean results
 
