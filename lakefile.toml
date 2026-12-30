@@ -1,0 +1,17 @@
+name = "BerryB"
+version = "1.0.0"
+defaultTargets = ["BerryB"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "BerryB"
+roots = [
+  "OMAStatements.S_finance_berry_two_armed_bandit",
+  "OMAReductions.R_finance_berry_two_armed_bandit_R3",
+  "UniformTwo",
+  "BerryB"
+]
