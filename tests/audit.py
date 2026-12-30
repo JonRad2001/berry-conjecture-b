@@ -16,7 +16,7 @@ expected = ["OMAStatements.S_finance_berry_two_armed_bandit",
             "BerryB.Success", "BerryB.ContactRatio", "BerryB.Contact",
             "BerryB.ShiftPotential", "BerryB.ShiftBudget", "BerryB.ShiftCross",
             "BerryB.ShiftHistory", "BerryB.ShiftCoupling", "BerryB.ShiftBonus",
-            "BerryB.Payment", "BerryB.Critical", "BerryB"]
+            "BerryB.Payment", "BerryB.Critical", "BerryB.Fractional", "BerryB"]
 modules = sorted(p.relative_to(root).with_suffix("").as_posix().replace("/", ".")
                  for p in root.rglob("*.lean") if ".lake" not in p.parts)
 if set(expected) != set(modules):
@@ -48,10 +48,13 @@ names = ["OMA.R_finance_berry_two_armed_bandit_R3.finite_range", "BerryTwo.good"
          "BerryUniform.Shift.tie_iff", "BerryUniform.Shift.payment_bound",
          "BerryUniform.Shift.payment", "BerryUniform.bonus_nonneg",
          "BerryUniform.Contact.parent", "BerryUniform.critical_step",
-         "BerryUniform.full_of_critical", "BerryUniform.full_iff_critical"]
+         "BerryUniform.full_of_critical", "BerryUniform.full_iff_critical",
+         "BerryUniform.Fractional.one_eq", "BerryUniform.Fractional.every_fraction",
+         "BerryUniform.Fractional.Data.tied_above", "BerryUniform.Fractional.Data.right_open",
+         "BerryUniform.Fractional.every_fraction_arms"]
 subprocess.run(cmd + ["leanchecker", "-v", *expected], cwd=root, check=True)
 print("Kernel replay of", len(modules), "modules passed.")
-query = "import BerryB\n#print OMA.S_finance_berry_two_armed_bandit.ConjectureB\n#print BerryUniform.Late\n#print BerryUniform.Integral.OneWin\n#print BerryUniform.Minimum.Local\n#print BerryUniform.Contact.Below\n#print BerryUniform.Shift.Budget\n#print BerryUniform.Shift.Drop\n#print BerryUniform.Shift.Payment\n#print BerryUniform.Critical\n" + "".join(f"#check @{n}\n#print axioms {n}\n" for n in names)
+query = "import BerryB\n#print OMA.S_finance_berry_two_armed_bandit.ConjectureB\n#print BerryUniform.Late\n#print BerryUniform.Integral.OneWin\n#print BerryUniform.Minimum.Local\n#print BerryUniform.Contact.Below\n#print BerryUniform.Shift.Budget\n#print BerryUniform.Shift.Drop\n#print BerryUniform.Shift.Payment\n#print BerryUniform.Critical\n#print BerryUniform.Fractional.trial\n" + "".join(f"#check @{n}\n#print axioms {n}\n" for n in names)
 p = subprocess.run(cmd + ["lean", "-j1", "--stdin"], cwd=root, input=query.encode(),
                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 out = p.stdout.decode("utf-8", "replace")

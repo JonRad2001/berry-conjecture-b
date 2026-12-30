@@ -39,6 +39,8 @@ At equal means and strictly ordered masses it suffices to check a first possible
 
 The library also proves H2 in [Liuning Peng’s PR 408779](https://github.com/lefttosolve2/open-math-agents/pull/408779) as a [separate corollary](SHIFT.md#corollary-for-the-isolated-success-comparison). H3 is the earlier equivalent condition, called `Late` in [BerryB.lean](BerryB.lean). A different sufficient condition is the [success comparison (3)](FAILURE.md#4-a-single-success-comparison-would-suffice). That comparison also remains open.
 
+At two pulls, replacing a whole success by **any fixed fraction** in the [indifference test](FRACTIONAL.md) fails in some instances, even when each one-observation continuation is strict. The original whole-success test remains open for general horizons.
+
 | Statement | File and theorem |
 | --- | --- |
 | Extended optimal first choice | [ShiftCoupling.lean](BerryB/ShiftCoupling.lean) · `BerryUniform.Shift.extended` |
@@ -52,6 +54,7 @@ The library also proves H2 in [Liuning Peng’s PR 408779](https://github.com/le
 | Equivalence with the remaining comparison | [BerryB.lean](BerryB.lean) · `BerryUniform.full_iff_late` |
 | Strict effect of a known failure | [Integral.lean](BerryB/Integral.lean) · `BerryUniform.Integral.descent` |
 | Reduction to a comparison after a success | [Success.lean](BerryB/Success.lean) · `BerryUniform.Integral.sufficient` |
+| Fractional steps at indifference | [Fractional.lean](BerryB/Fractional.lean) · `BerryUniform.Fractional.every_fraction_arms` |
 
 [Shifted bound](SHIFT.md) · [Failure lemma](CONTACT.md) · [Remaining test](CRITICAL.md) · [Two-success proof](PROOF.md) · [Verification details](KERNEL.md) · [Prior work and attribution](SOURCES.md)
 
@@ -67,10 +70,11 @@ python3 -B tests/examples.py
 python3 -B tests/records.py
 python3 -B tests/shifted.py
 python3 -B tests/critical.py
+python3 -B tests/fractional.py
 python3 -B tests/certificate.py
 ```
 
-The audit replays the modules with `leanchecker` and checks the axioms of 43 declarations. The five numerical tests use Python’s standard library. The separate optional command `python3 -B tests/sources.py` downloads three pinned public Lean texts to compare the definitions and the reduction. Details and limits are in [KERNEL.md](KERNEL.md).
+The audit replays the modules with `leanchecker` and checks the axioms of 48 declarations. The six numerical tests use Python’s standard library. The separate optional command `python3 -B tests/sources.py` downloads three pinned public Lean texts to compare the definitions and the reduction. Details and limits are in [KERNEL.md](KERNEL.md).
 
 ## Authorship
 

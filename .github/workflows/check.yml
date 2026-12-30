@@ -21,6 +21,8 @@ jobs:
         run: python3 -B tests/shifted.py
       - name: Local signs outside the bound and prices at a tie
         run: python3 -B tests/critical.py
+      - name: Fractional steps at indifference
+        run: python3 -B tests/fractional.py
       - name: Independent rational certificate
         run: python3 -B tests/certificate.py
   lean:

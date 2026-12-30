@@ -4,6 +4,7 @@ import BerryB.Contact
 import BerryB.ShiftBonus
 import BerryB.Payment
 import BerryB.Critical
+import BerryB.Fractional
 
 /-!
 # What remains of Berry's Conjecture B

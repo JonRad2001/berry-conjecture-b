@@ -2,7 +2,7 @@
 
 ## What the proof checker checks
 
-The library uses Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` from [the manifest](lake-manifest.json). The script [tests/audit.py](tests/audit.py) checks for unexpected source modules, rejects a list of unchecked constructs, runs `leanchecker` on the 19 project modules, and checks `#print axioms` on 43 declarations. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. A lexical scan alone would be insufficient. The axiom and kernel checks matter.
+The library uses Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` from [the manifest](lake-manifest.json). The script [tests/audit.py](tests/audit.py) checks for unexpected source modules, rejects a list of unchecked constructs, runs `leanchecker` on the 20 project modules, and checks `#print axioms` on 48 declarations. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. A lexical scan alone would be insufficient. The axiom and kernel checks matter.
 
 The standalone copy of the original open statement is a proposition. `ConjectureB` is used as a premise in the necessity directions of the equivalences. The proofs of `uniform_two`, `gap_lower` and `tie_iff` are unconditional given their displayed hypotheses. The imported R3 proof of `finite_range` uses the original Bellman definitions. See [source comparison](SOURCES.md) for precise edits.
 
@@ -13,6 +13,10 @@ For a local verification use the pinned dependencies and a separate build direct
 [SHIFT.md](SHIFT.md) follows the second derivation. Its import chain from [ShiftBonus.lean](BerryB/ShiftBonus.lean) reaches R3 via [Base.lean](BerryB/Base.lean). It does not import the large covering certificate, the original two-success argument or a conjectural result. The ordered sign is proved first. A second induction gives the quantitative estimate using a separate restart at strictly smaller indices.
 
 [CONTACT.md](CONTACT.md) gives a conditional comparison under all shorter instances through a stated index. The stronger local condition in [CRITICAL.md](CRITICAL.md) uses it only inside strong induction. The equivalence `full_iff_critical` leaves the displayed success inequality open. The proof of [Payment.lean](BerryB/Payment.lean) uses `Shift.reserve` and `Shift.shifted` to prove the exact H2 from the proposed reduction.
+
+## Fractional steps
+
+[Fractional.lean](BerryB/Fractional.lean) works at two total pulls. The scalar two-pull formula is proved from the original action values. The theorem `every_fraction_arms` is a family of counterexamples to a modified test. It asserts no failure of Berry's conjecture or of the original whole-success test. The perturbation of the rival's mass gives strict continuation choices at the initial tie. See [FRACTIONAL.md](FRACTIONAL.md).
 
 ## The earlier proof for two expected successes
 
